@@ -1,21 +1,29 @@
 version: 2
+
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - '/'
+      - '/.github/actions/*'
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:
-          - "*"
+          - '*'
     commit-message:
       prefix: ⬆️ action
     labels:
-      - "github-action :robot:"
+      - 'github-action :robot:'
+
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       npm:
         dependency-type: production
@@ -25,5 +33,5 @@ updates:
       prefix: ⬆️ npm
       include: scope
     labels:
-      - "dependency :robot:"
+      - 'dependency :robot:'
       - javascript
